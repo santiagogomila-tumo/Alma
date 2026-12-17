@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ChanchoGotchi Deluxe</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    body{background:radial-gradient(circle at 50% 35%,#fff0f5,#f8bbd0 55%,#e18aaa);display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh;padding:0;font-family:'Trebuchet MS',sans-serif;overflow:hidden;position:relative;transition:background .6s}
+    .bg-decor{position:fixed;inset:0;pointer-events:none;z-index:0}
+    .bg-float{position:absolute;opacity:.38;animation:flotarBg 9s ease-in-out infinite alternate}
+    @keyframes flotarBg{0%{transform:translateY(0) rotate(-8deg)}100%{transform:translateY(-22px) rotate(10deg) scale(1.08)}}
+    .toy-wrapper{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;filter:drop-shadow(0 28px 34px rgba(74,10,38,.42));transform-origin:center center}
+    .keychain{display:flex;flex-direction:column;align-items:center;margin-bottom:-34px;z-index:5}
+    .keychain-ring{width:44px;height:44px;border-radius:50%;border:6px solid transparent;background:linear-gradient(#fce7f3,#fce7f3) padding-box,conic-gradient(from 45deg,#f8fafc,#64748b,#e2e8f0,#334155,#f8fafc) border-box}
+    .chain-bead{width:10px;height:11px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#cbd5e1 35%,#475569 78%,#1e293b);margin-top:-3px}
+    .chain-clasp{width:12px;height:13px;border-radius:4px;background:linear-gradient(90deg,#475569,#f1f5f9 45%,#334155);margin-top:-2px}
+    .tamagotchi-heart{position:relative;width:570px;height:550px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:12px;text-align:center}
+    .heart-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .screw{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1f5f9,#64748b 70%,#1e293b);z-index:3;pointer-events:none}
+    .screw::before,.screw::after{content:'';position:absolute;background:#1e293b;top:50%;left:50%;transform:translate(-50%,-50%) rotate(25deg)}
+    .screw::before{width:7px;height:1.5px}.screw::after{width:1.5px;height:7px}
+    .screw-left{left:108px;top:165px}.screw-right{right:108px;top:165px}
+    .reset-pinhole{position:absolute;right:110px;top:218px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#2a0416 45%,#701a3c);border:1.5px solid rgba(255,255,255,.45);cursor:pointer;z-index:5}
+    .reset-pinhole::after{content:'RESET';position:absolute;top:14px;left:-8px;font-size:.44rem;font-weight:900;color:rgba(255,255,255,.78)}
+    .tamagotchi-content{position:relative;z-index:2;width:266px;display:flex;flex-direction:column;align-items:center}
+    .toy-logo{font-size:.68rem;font-weight:900;letter-spacing:2px;color:#fff1f2;text-transform:uppercase;margin-bottom:.25rem;text-shadow:0 1px 0 #831843}
+    .top-bar{width:100%;display:flex;justify-content:center;align-items:center;margin-bottom:.34rem;gap:4px}
+    .pill-btn{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(80,7,36,.48));border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:.56rem;font-weight:800;padding:3px 7px;border-radius:999px;cursor:pointer}
+    .pill-btn:active{transform:scale(.96)}
+    .coin-badge{background:linear-gradient(180deg,#fef9c3,#facc15);color:#713f12;border:1.5px solid #fff;font-size:.6rem;font-weight:900;padding:2px 7px;border-radius:999px}
+    .screen-bezel{background:linear-gradient(160deg,#9d174d,#db2777 50%,#f472b6);padding:7px;border-radius:18px;border:2px solid rgba(255,255,255,.45);box-shadow:inset 0 4px 8px rgba(45,4,20,.75);width:100%;margin-bottom:.4rem}
+    .lcd-inner-plate{background:linear-gradient(180deg,#fdf2f8,#fce7f3);padding:4px;border-radius:12px;border:2px solid #831843}
+    .pet-screen{background-color:#9aaa82;background-image:linear-gradient(rgba(15,23,14,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,14,.08) 1px,transparent 1px);background-size:2.5px 2.5px;border-radius:8px;width:100%;height:114px;padding:.3rem;border:3px solid #37412e;box-shadow:inset 0 6px 14px rgba(15,22,14,.55);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:'Courier New',monospace;color:#1a2417;transition:background-color .4s}
+    .pet-screen::after{content:'';position:absolute;top:-45%;left:-25%;width:150%;height:80%;background:linear-gradient(175deg,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,transparent 56%);transform:rotate(-10deg);pointer-events:none;z-index:6}
+    .lcd-sprite{filter:drop-shadow(2px 3px 0 rgba(26,36,23,.25))}
+    #vista-normal{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+    .farm-sky{width:100%;height:18px;position:relative;pointer-events:none}
+    .farm-sun{position:absolute;right:6px;top:-1px;font-size:.85rem}
+    .farm-cloud{position:absolute;left:6px;top:1px;font-size:.78rem;animation:nube 14s linear infinite alternate}
+    @keyframes nube{to{transform:translateX(125px)}}
+    .farm-backdrop{position:absolute;bottom:16px;left:0;right:0;height:48px;pointer-events:none;z-index:1}
+    .farm-barn{position:absolute;left:4px;bottom:10px;font-size:1.25rem;opacity:.68}
+    .farm-tree{position:absolute;right:6px;bottom:10px;font-size:1.2rem;opacity:.68}
+    .farm-deco-row{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:space-around;font-size:.65rem;opacity:.75;letter-spacing:4px}
+    .farm-ground{position:absolute;bottom:0;left:-6px;right:-6px;height:9px;background:rgba(26,36,23,.15);border-top:2px dashed rgba(26,36,23,.5)}
+    .farm-animals-stage{position:relative;z-index:3;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:5px;margin-top:-6px;padding-bottom:2px}
+    .kawaii-friend{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+    .amigo-1{animation:bal 3s ease-in-out infinite}.amigo-2{width:24px;height:24px;animation:sal 2.2s ease-in-out infinite}.amigo-3{animation:bal 2.7s ease-in-out infinite reverse}
+    @keyframes bal{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+    @keyframes sal{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-6px)}}
+    #mascota-avatar{width:58px;height:58px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s;animation:resp 2.6s ease-in-out infinite}
+    @keyframes resp{0%,100%{transform:scale(1)}50%{transform:scale(1.04,.97)}}
+    #mascota-avatar.rebotar{animation:none;transform:scale(1.22) translateY(-4px)}
+    #estado-texto{font-size:.62rem;font-weight:900;background:rgba(255,255,255,.42);padding:1px 7px;border-radius:5px;z-index:4}
+    .vista-carrusel{display:none;width:100%;height:100%;flex-direction:column;justify-content:space-between;align-items:center;z-index:3}
+    .carrusel-header{width:100%;display:flex;justify-content:space-between;font-size:.6rem;font-weight:900;border-bottom:1px dashed rgba(26,36,23,.45);padding:0 4px 2px;cursor:pointer}
+    .carrusel-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px}
+    .nav-arrow-btn{background:rgba(26,36,23,.14);border:2px solid #1a2417;border-radius:6px;color:#1a2417;font-size:.92rem;font-weight:900;width:28px;height:54px;cursor:pointer;flex-shrink:0}
+    .nav-arrow-btn:active{transform:scale(.92)}
+    .carrusel-card{background:rgba(26,36,23,.08);border:2px solid #1a2417;border-radius:7px;padding:2px 6px;flex:1;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+    .carrusel-icono{font-size:1.5rem;line-height:1.05;display:flex;align-items:center;justify-content:center}
+    .carrusel-icono svg{width:38px;height:38px}
+    .carrusel-titulo{font-size:.66rem;font-weight:900;text-transform:uppercase}
+    .carrusel-sub{font-size:.55rem;font-weight:800}
+    .carrusel-dots{font-size:.55rem;letter-spacing:2px;font-weight:900}
+    #vista-minijuego{display:none;width:100%;height:100%;position:relative;flex-direction:column;justify-content:center;align-items:center;z-index:3}
+    .hud-juego{position:absolute;top:1px;left:4px;right:4px;display:flex;justify-content:space-between;align-items:center;font-size:.6rem;font-weight:900;border-bottom:1px dashed rgba(26,36,23,.4);padding-bottom:2px;z-index:5}
+    #btn-salir-juego{background:rgba(26,36,23,.16);border:1px solid #1a2417;border-radius:4px;padding:0 5px;font-size:.56rem;font-weight:900;cursor:pointer}
+    #arena-lluvia,#arena-runner,#arena-ritmo{display:none;width:100%;height:100%;position:relative;cursor:pointer}
+    #lluvia-jugador{position:absolute;bottom:2px;width:34px;height:34px;transform:translateX(-50%);transition:left .08s;font-size:1.65rem;pointer-events:none}
+    .objeto-cayendo{position:absolute;font-size:1.25rem;transform:translateX(-50%);pointer-events:none}
+    #arena-banquete,#arena-baile{display:none;width:100%;margin-top:14px;text-align:center}
+    #banquete-plato{font-size:2rem;line-height:1.1}
+    #banquete-tecla{display:inline-block;margin-top:3px;padding:2px 12px;border:2px solid #1a2417;border-radius:6px;background:rgba(26,36,23,.14);font-size:.85rem;font-weight:900}
+    #baile-bailarin{width:44px;height:44px;margin:0 auto;transition:transform .15s}
+    #baile-pasos{font-size:.85rem;font-weight:900;letter-spacing:3px;margin-top:2px}
+    #baile-estado{font-size:.6rem;font-weight:900}
+    #runner-suelo{position:absolute;bottom:8px;left:0;right:0;height:3px;background:#1a2417}
+    #runner-mascota{position:absolute;left:18%;bottom:11px;width:34px;height:34px}
+    #runner-obstaculo{position:absolute;bottom:10px;font-size:1.35rem}
+    #ritmo-pista{position:absolute;top:46%;left:10%;right:10%;height:26px;border-top:2px dashed rgba(26,36,23,.45);border-bottom:2px dashed rgba(26,36,23,.45)}
+    #ritmo-aro{position:absolute;left:22%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border:3px solid #1a2417;border-radius:50%;background:rgba(255,255,255,.25)}
+    #ritmo-nota{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:1.35rem}
+    #ritmo-msg{position:absolute;bottom:6px;width:100%;text-align:center;font-size:.64rem;font-weight:900}
+    .particula-flotante{position:absolute;font-size:1.05rem;pointer-events:none;z-index:5;animation:flotar 1.15s ease-out forwards}
+    @keyframes flotar{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-52px) scale(.9)}}
+    .stats-container{width:82%;background:linear-gradient(180deg,rgba(74,10,38,.42),rgba(131,24,67,.28));border:1px solid rgba(255,255,255,.35);padding:.3rem .5rem;border-radius:10px;display:flex;flex-direction:column;gap:.2rem;margin-bottom:.38rem;text-align:left}
+    .stat-item{display:flex;align-items:center;gap:.36rem}
+    .stat-item label{font-size:.54rem;font-weight:800;color:#fff;width:44px;text-transform:uppercase}
+    .progress-bg{background:rgba(45,4,20,.6);border-radius:999px;height:6px;flex:1;overflow:hidden;padding:1px}
+    .progress-fill{height:100%;width:100%;border-radius:999px;transition:width .3s}
+    #barra-comida{background:linear-gradient(90deg,#4ade80,#16a34a)}
+    #barra-energia{background:linear-gradient(90deg,#fde047,#eab308)}
+    #barra-alegria{background:linear-gradient(90deg,#f9a8d4,#fff)}
+    .controls{display:flex;gap:.9rem;justify-content:center;align-items:flex-start;z-index:5}
+    .btn-group{display:flex;flex-direction:column;align-items:center;gap:.16rem}
+    .btn-group:nth-child(2){margin-top:10px}
+    .btn-socket{width:38px;height:38px;border-radius:50%;background:rgba(60,5,28,.45);display:flex;align-items:center;justify-content:center}
+    .toy-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);cursor:pointer;font-size:.82rem;box-shadow:inset 0 3px 4px rgba(255,255,255,.7),0 4px 0 #500724;transition:transform .06s}
+    .toy-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #500724}
+    .btn-label{font-size:.52rem;font-weight:900;color:#fff1f2;text-transform:uppercase;text-shadow:0 1px 2px rgba(60,5,28,.9)}
+    #btn-izq{background:radial-gradient(circle at 35% 28%,#bbf7d0,#22c55e 60%,#15803d)}
+    #btn-centro{background:radial-gradient(circle at 35% 28%,#fef9c3,#eab308 60%,#a16207)}
+    #btn-der{background:radial-gradient(circle at 35% 28%,#bfdbfe,#3b82f6 60%,#1d4ed8)}
+    @media(max-width:600px){.toy-wrapper{transform:scale(.82)}}
+    @media(max-width:480px){.toy-wrapper{transform:scale(.68)}}
+    @media(max-width:390px){.toy-wrapper{transform:scale(.58)}}
+    @media(max-height:580px){.toy-wrapper{transform:scale(.62)}}
+  </style>
+</head>
+<body>
+  <div id="bg-decor" class="bg-decor"></div>
+  <div class="toy-wrapper">
+    <div class="keychain"><div class="keychain-ring"></div><div class="chain-bead"></div><div class="chain-bead"></div><div class="chain-clasp"></div></div>
+    <main class="tamagotchi-heart">
+      <svg class="heart-bg" viewBox="0 0 220 205" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="c3d" cx="32%" cy="22%" r="78%"><stop offset="0%" stop-color="#ffb3d1"/><stop offset="35%" stop-color="#f43f8e"/><stop offset="75%" stop-color="#be185d"/><stop offset="100%" stop-color="#500724"/></radialGradient>
+          <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="100%" stop-color="#fbcfe8" stop-opacity=".9"/></linearGradient>
+        </defs>
+        <path d="M110 197C110 197 7 134 7 62 7 24 37 5 68 5 88 5 103 17 110 33 117 17 132 5 152 5 183 5 213 24 213 62 213 134 110 197 110 197Z" fill="url(#c3d)" stroke="url(#br)" stroke-width="3.2"/>
+        <path d="M26 48C26 26 45 14 66 16" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <div class="screw screw-left"></div><div class="screw screw-right"></div>
+      <button type="button" id="btn-reset" class="reset-pinhole" title="Reiniciar"></button>
+      <div class="tamagotchi-content">
+        <div id="toy-logo" class="toy-logo">♥ ChanchoGotchi ♥</div>
+        <div class="top-bar">
+          <button type="button" id="btn-top-mascotas" class="pill-btn">🐾 Mascotas</button>
+          <span id="coin-display" class="coin-badge">🪙 20</span>
+          <button type="button" id="btn-top-mercado" class="pill-btn">🥕 Mercado</button>
+          <button type="button" id="btn-top-sonido" class="pill-btn">🔊</button>
+        </div>
+        <div class="screen-bezel"><div class="lcd-inner-plate"><div class="pet-screen" id="pantalla-mascota">
+          <div id="vista-normal">
+            <div class="farm-sky"><span id="tema-cielo-izq" class="farm-cloud lcd-sprite">☁️</span><span id="tema-cielo-der" class="farm-sun lcd-sprite">☀️</span></div>
+            <div class="farm-backdrop"><span id="tema-fondo-izq" class="farm-barn lcd-sprite">🏚️</span><span id="tema-fondo-der" class="farm-tree lcd-sprite">🌳</span><div id="tema-suelo-deco" class="farm-deco-row">🌸 🌷 🌸 🌷 🌸</div><div class="farm-ground"></div></div>
+            <div class="farm-animals-stage">
+              <div id="amigo-1" class="kawaii-friend amigo-1 lcd-sprite"></div>
+              <div id="mascota-avatar" class="lcd-sprite"></div>
+              <div id="amigo-2" class="kawaii-friend amigo-2 lcd-sprite"></div>
+              <div id="amigo-3" class="kawaii-friend amigo-3 lcd-sprite"></div>
+            </div>
+            <p id="estado-texto">¡FELIZ EN LA GRANJA!</p>
+          </div>
+          <div id="vista-menu-juegos" class="vista-carrusel">
+            <div class="carrusel-header" id="volver-desde-juegos"><span>◄ SALIR</span><span id="menu-juegos-titulo">JUEGOS</span></div>
+            <div class="carrusel-row">
+              <button type="button" id="arrow-juego-izq" class="nav-arrow-btn">◀</button>
+              <div class="carrusel-card" id="card-juego"><span id="juego-menu-icono" class="carrusel-icono">🍓</span><span id="juego-menu-nombre" class="carrusel-titulo">Llueve Comida</span><span id="juego-menu-sub" class="carrusel-sub">Atrapa frutas</span></div>
+              <button type="button" id="arrow-juego-der" class="nav-arrow-btn">▶</button>
+            </div>
+            <div id="juego-menu-dots" class="carrusel-dots">● ○</div>
+          </div>
+          <div id="vista-mercado" class="vista-carrusel">
+            <div class="carrusel-header" id="volver-desde-mercado"><span>◄ SALIR</span><span id="mercado-saldo">🪙 20</span></div>
+            <div class="carrusel-row">
+              <button type="button" id="arrow-mercado-izq" class="nav-arrow-btn">◀</button>
+              <div class="carrusel-card" id="card-mercado"><span id="mercado-icono" class="carrusel-icono">🥕</span><span id="mercado-nombre" class="carrusel-titulo">Zanahoria</span><span id="mercado-efecto" class="carrusel-sub">+25 Comida</span></div>
+              <button type="button" id="arrow-mercado-der" class="nav-arrow-btn">▶</button>
+            </div>
+            <div id="mercado-dots" class="carrusel-dots">● ○</div>
+          </div>
+          <div id="vista-mascotas" class="vista-carrusel">
+            <div class="carrusel-header" id="volver-desde-mascotas"><span>◄ SALIR</span><span>ELEGIR MASCOTA</span></div>
+            <div class="carrusel-row">
+              <button type="button" id="arrow-mascota-izq" class="nav-arrow-btn">◀</button>
+              <div class="carrusel-card" id="card-mascota"><div id="mascota-menu-icono" class="carrusel-icono"></div><span id="mascota-menu-nombre" class="carrusel-titulo">Chanchito</span><span id="mascota-menu-sub" class="carrusel-sub">Granja Rosa</span></div>
+              <button type="button" id="arrow-mascota-der" class="nav-arrow-btn">▶</button>
+            </div>
+            <div id="mascota-menu-dots" class="carrusel-dots">● ○</div>
+          </div>
+          <div id="vista-minijuego">
+            <div class="hud-juego"><span id="juego-puntos">PTS:0</span><button type="button" id="btn-salir-juego">✖ SALIR</button><span id="juego-info">18s</span></div>
+            <div id="arena-lluvia"><div id="lluvia-objetos"></div><div id="lluvia-jugador" class="lcd-sprite"></div></div>
+            <div id="arena-banquete"><div id="banquete-plato" class="lcd-sprite">🍔</div><div id="banquete-tecla">◀ IZQ</div></div>
+            <div id="arena-baile"><div id="baile-bailarin" class="lcd-sprite"></div><div id="baile-pasos">◀ ● ▶</div><div id="baile-estado">¡MIRA!</div></div>
+            <div id="arena-runner"><div id="runner-mascota" class="lcd-sprite"></div><div id="runner-obstaculo" class="lcd-sprite">💦</div><div id="runner-suelo"></div></div>
+            <div id="arena-ritmo"><div id="ritmo-pista"><div id="ritmo-aro"></div><div id="ritmo-nota" class="lcd-sprite">🎵</div></div><div id="ritmo-msg">¡PULSA EN EL ARO!</div></div>
+          </div>
+        </div></div></div>
+        <section class="stats-container">
+          <div class="stat-item"><label>Comida</label><div class="progress-bg"><div id="barra-comida" class="progress-fill"></div></div></div>
+          <div class="stat-item"><label>Energía</label><div class="progress-bg"><div id="barra-energia" class="progress-fill"></div></div></div>
+          <div class="stat-item"><label>Alegría</label><div class="progress-bg"><div id="barra-alegria" class="progress-fill"></div></div></div>
+        </section>
+        <section class="controls">
+          <div class="btn-group"><div class="btn-socket"><button id="btn-izq" class="toy-btn" type="button">🍎</button></div><span id="lbl-izq" class="btn-label">Comer</span></div>
+          <div class="btn-group"><div class="btn-socket"><button id="btn-centro" class="toy-btn" type="button">🎮</button></div><span id="lbl-centro" class="btn-label">Jugar</span></div>
+          <div class="btn-group"><div class="btn-socket"><button id="btn-der" class="toy-btn" type="button">💤</button></div><span id="lbl-der" class="btn-label">Dormir</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id),lim=v=>Math.max(0,Math.min(100,v));
+      function svgMascota(t,e='feliz'){
+        let o=`<circle cx="36" cy="48" r="5.5" fill="#1a2417"/><circle cx="34.2" cy="46.2" r="2" fill="#fff"/><circle cx="64" cy="48" r="5.5" fill="#1a2417"/><circle cx="62.2" cy="46.2" r="2" fill="#fff"/>`,b=`<path d="M46 61Q50 65 54 61" fill="none" stroke="#1a2417" stroke-width="2.5" stroke-linecap="round"/>`,x='';
+        if(e==='dormido'){o=`<path d="M30 49Q36 53 42 49M58 49Q64 53 70 49" fill="none" stroke="#1a2417" stroke-width="2.8" stroke-linecap="round"/>`;b=`<circle cx="50" cy="62" r="2.5" fill="#1a2417"/>`;x=`<text x="72" y="25" font-size="14" font-weight="900" fill="#1a2417">zZ</text>`;}
+        else if(e==='triste')b=`<path d="M46 64Q50 60 54 64" fill="none" stroke="#1a2417" stroke-width="2.5" stroke-linecap="round"/>`;
+        else if(e==='urgente')o=`<path d="M31 44L41 54M41 44L31 54M59 44L69 54M69 44L59 54" stroke="#1a2417" stroke-width="2.8" stroke-linecap="round"/>`;
+        const m=`<ellipse cx="26" cy="56" rx="5.5" ry="3.2" fill="#f472b6" opacity=".78"/><ellipse cx="74" cy="56" rx="5.5" ry="3.2" fill="#f472b6" opacity=".78"/>`,p=c=>`<ellipse cx="37" cy="81" rx="6" ry="4" fill="${c}" stroke="#1a2417" stroke-width="2.5"/><ellipse cx="63" cy="81" rx="6" ry="4" fill="${c}" stroke="#1a2417" stroke-width="2.5"/>`;
+        const f={
+          chancho:`<path d="M22 36Q12 16 32 22ZM78 36Q88 16 68 22Z" fill="#f9a8d4" stroke="#1a2417" stroke-width="3"/><ellipse cx="50" cy="52" rx="34" ry="29" fill="#fbcfe8" stroke="#1a2417" stroke-width="3.2"/>${m}${o}<ellipse cx="50" cy="57" rx="11" ry="8" fill="#f472b6" stroke="#1a2417" stroke-width="2.4"/><circle cx="46.5" cy="57" r="1.8" fill="#1a2417"/><circle cx="53.5" cy="57" r="1.8" fill="#1a2417"/>${p('#f472b6')}${x}`,
+          perro:`<ellipse cx="18" cy="48" rx="9" ry="18" transform="rotate(14 18 48)" fill="#b45309" stroke="#1a2417" stroke-width="3"/><ellipse cx="82" cy="48" rx="9" ry="18" transform="rotate(-14 82 48)" fill="#b45309" stroke="#1a2417" stroke-width="3"/><ellipse cx="50" cy="51" rx="32" ry="29" fill="#fde68a" stroke="#1a2417" stroke-width="3.2"/>${m}${o}<ellipse cx="50" cy="55" rx="4.5" ry="3.2" fill="#1a2417"/>${b}${p('#fde68a')}${x}`,
+          gato:`<polygon points="20,40 24,14 42,28" fill="#fef3c7" stroke="#1a2417" stroke-width="3"/><polygon points="80,40 76,14 58,28" fill="#fef3c7" stroke="#1a2417" stroke-width="3"/><ellipse cx="50" cy="52" rx="33" ry="28" fill="#fffbeb" stroke="#1a2417" stroke-width="3.2"/><path d="M13 50L23 52M13 57L23 56M87 50L77 52M87 57L77 56" stroke="#1a2417" stroke-width="2"/>${m}${o}<polygon points="47,55 53,55 50,58" fill="#f472b6"/>${b}${p('#fffbeb')}${x}`,
+          conejo:`<ellipse cx="36" cy="21" rx="7.5" ry="18" fill="#fff" stroke="#1a2417" stroke-width="3"/><ellipse cx="64" cy="21" rx="7.5" ry="18" fill="#fff" stroke="#1a2417" stroke-width="3"/><ellipse cx="50" cy="56" rx="31" ry="26" fill="#fff" stroke="#1a2417" stroke-width="3.2"/>${m}${o}<circle cx="50" cy="56" r="2.8" fill="#f472b6"/>${b}${p('#fff')}${x}`,
+          pollito:`<path d="M46 23Q50 10 55 23" fill="none" stroke="#1a2417" stroke-width="3"/><ellipse cx="50" cy="53" rx="31" ry="29" fill="#fef08a" stroke="#1a2417" stroke-width="3.2"/>${m}${o}<ellipse cx="50" cy="57" rx="5.5" ry="3.8" fill="#fb923c" stroke="#1a2417" stroke-width="2"/><path d="M38 82V87M34 87H42M62 82V87M58 87H66" stroke="#ea580c" stroke-width="3"/>${x}`,
+          vaca:`<path d="M32 26Q28 14 37 22M68 26Q72 14 63 22" fill="#fde68a" stroke="#1a2417" stroke-width="2.8"/><ellipse cx="50" cy="51" rx="33" ry="29" fill="#fff" stroke="#1a2417" stroke-width="3.2"/><path d="M24 34Q36 30 34 43Q22 44 24 34Z" fill="#334155"/>${m}${o}<ellipse cx="50" cy="61" rx="15" ry="10" fill="#fbcfe8" stroke="#1a2417" stroke-width="2.5"/><circle cx="44" cy="60" r="2" fill="#1a2417"/><circle cx="56" cy="60" r="2" fill="#1a2417"/>${x}`,
+          oveja:`<circle cx="32" cy="30" r="13" fill="#fff" stroke="#1a2417" stroke-width="2.8"/><circle cx="50" cy="26" r="14" fill="#fff" stroke="#1a2417" stroke-width="2.8"/><circle cx="68" cy="30" r="13" fill="#fff" stroke="#1a2417" stroke-width="2.8"/><ellipse cx="50" cy="54" rx="26" ry="23" fill="#fde68a" stroke="#1a2417" stroke-width="3"/>${m}${o}${b}`
+        };
+        return `<svg viewBox="0 0 100 95" width="100%" height="100%">${f[t]||f.oveja}</svg>`;
+      }
+
+      let sonido=true,ctx=null;
+      function tono(f,d=.08,t='square'){if(!sonido)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+
+      const mascotas=[
+        {id:'chancho',n:'Chanchito',l:'ChanchoGotchi',s:'¡OINK OINK!',a:['oveja','pollito','conejo'],t:{n:'Granja Rosa',bg:'radial-gradient(circle at 50% 35%,#fff0f5,#f8bbd0 55%,#e18aaa)',bi:['🌸','💖','🌷','🐷','🍓'],lcd:'#9aaa82',ci:'☁️',cd:'☀️',ei:'🏚️',ed:'🌳',su:'🌸 🌷 🌸 🌷 🌸',p:['🌸','💖','🍓']}},
+        {id:'perro',n:'Perrito',l:'PerriGotchi',s:'¡GUAU GUAU!',a:['gato','pollito','conejo'],t:{n:'Parque Huesitos',bg:'radial-gradient(circle at 50% 35%,#fefce8,#bae6fd 55%,#7dd3fc)',bi:['🦴','🐾','🎾','🐶','🏡'],lcd:'#a3b88c',ci:'🎈',cd:'☀️',ei:'🏡',ed:'🌲',su:'🦴 🐾 🦴 🐾 🦴',p:['🦴','🐾','💛']}},
+        {id:'gato',n:'Gatito',l:'GatiGotchi',s:'¡MIAU MIAU!',a:['perro','pollito','conejo'],t:{n:'Noche Estrellada',bg:'radial-gradient(circle at 50% 35%,#f5f3ff,#ddd6fe 55%,#a78bfa)',bi:['🌙','⭐','🧶','🐱','✨'],lcd:'#8d9eb5',ci:'⭐',cd:'🌙',ei:'🏙️',ed:'✨',su:'🧶 🐾 🐟 🐾 🧶',p:['🧶','✨','🌙']}},
+        {id:'conejo',n:'Conejito',l:'ConejiGotchi',s:'¡SALTO FELIZ!',a:['oveja','pollito','chancho'],t:{n:'Bosque Mágico',bg:'radial-gradient(circle at 50% 35%,#f0fdf4,#bbf7d0 55%,#6ee7b7)',bi:['🥕','🍀','🍄','🐰','🌷'],lcd:'#95b396',ci:'🦋',cd:'🌈',ei:'🍄',ed:'🌷',su:'🍀 🥕 🍀 🥕 🍀',p:['🍀','🥕','🌸']}},
+        {id:'pollito',n:'Pollito',l:'PolliGotchi',s:'¡PÍO PÍO!',a:['chancho','oveja','conejo'],t:{n:'Jardín Solar',bg:'radial-gradient(circle at 50% 35%,#fefce8,#fde68a 55%,#fcd34d)',bi:['🌻','🐝','🌼','🐥','🦋'],lcd:'#b3ba86',ci:'🐝',cd:'☀️',ei:'🌻',ed:'🌼',su:'🌺 🦋 🌻 🦋 🌺',p:['🌻','🦋','💛']}},
+        {id:'vaca',n:'Vaquita',l:'VaquiGotchi',s:'¡MUUU FELIZ!',a:['chancho','oveja','pollito'],t:{n:'Pradera Alpina',bg:'radial-gradient(circle at 50% 35%,#f0f9ff,#bae6fd 50%,#86efac)',bi:['🌼','🥛','☁️','🐮','🏔️'],lcd:'#93b59b',ci:'☁️',cd:'🌤️',ei:'🏔️',ed:'🌲',su:'🌼 🥛 🌼 🥛 🌼',p:['🌼','🥛','💚']}}
+      ];
+      const mercado=[
+        {i:'🥕',n:'Zanahoria',p:5,c:25,e:10,a:5,d:'+25 Comida | +10 Energía'},
+        {i:'🍎',n:'Manzana',p:4,c:20,e:5,a:10,d:'+20 Comida | +10 Alegría'},
+        {i:'🍌',n:'Banana',p:6,c:22,e:20,a:5,d:'+22 Comida | +20 Energía'},
+        {i:'🍓',n:'Frutilla',p:7,c:15,e:10,a:25,d:'+15 Comida | +25 Alegría'},
+        {i:'🌽',n:'Choclo',p:8,c:35,e:15,a:5,d:'+35 Comida | +15 Energía'},
+        {i:'🥦',n:'Brócoli',p:9,c:30,e:30,a:0,d:'+30 Comida | +30 Energía'},
+        {i:'🍉',n:'Sandía',p:10,c:35,e:15,a:20,d:'+35 Comida | +20 Alegría'},
+        {i:'🍍',n:'Ananá',p:15,c:45,e:35,a:35,d:'¡Súper festín tropical!'}
+      ];
+      const juegosCat={
+        comer:{t:'JUEGOS DE COMIDA',j:[{id:'lluvia_comida',i:'🍓',n:'Llueve Comida',s:'Atrapa frutas'},{id:'super_banquete',i:'🍔',n:'Súper Banquete',s:'Combo rápido'}]},
+        jugar:{t:'JUEGOS DE DIVERSIÓN',j:[{id:'baile_kawaii',i:'💃',n:'Baile Kawaii',s:'Repite los pasos'},{id:'salta_charcos',i:'🏃',n:'Salta Charcos',s:'Salta obstáculos'}]},
+        dormir:{t:'JUEGOS DE SUEÑO',j:[{id:'lluvia_estrellas',i:'🌠',n:'Atrapa Estrellas',s:'Atrapa estrellas'},{id:'nana_musical',i:'🎵',n:'Nana Musical',s:'Toca en el aro'}]}
+      };
+
+      const leer=(k,d)=>localStorage.getItem(k)!==null&&!isNaN(+localStorage.getItem(k))?+localStorage.getItem(k):d;
+      let comida=leer('cg7_c',100),energia=leer('cg7_e',100),alegria=leer('cg7_a',100),monedas=leer('cg7_m',20),idxMasc=leer('cg7_p',0);
+      let modo='normal',catJuego='jugar',idxMenu=0,idxMerc=0,idxSelMasc=idxMasc,ultBg='';
+      let pts=0,tiempo=18,tTiempo=null,tLoop=null,tSpawn=null,tAux=null;
+      let tipoLluvia='comida',jugX=50,objs=[],objBanq=0,secBaile=[],pasoBaile=0,faseBaile='',runY=0,runVY=0,obsX=105,obsOk=false,notaX=100,notaVel=2.4,notaOk=false;
+      const mAct=()=>mascotas[idxMasc];
+
+      function aplicarIdentidad(m){
+        const t=m.t;
+        $('toy-logo').textContent=`♥ ${m.l} ♥`;
+        document.title=`${m.l} Deluxe`;
+        document.body.style.background=t.bg;$('pantalla-mascota').style.backgroundColor=t.lcd;
+        if(ultBg===t.n)return;ultBg=t.n;const c=$('bg-decor');c.innerHTML='';
+        [[6,8],[18,75],[85,12],[88,78],[10,42],[86,46],[26,15],[72,84],[24,86],[74,16],[4,62],[92,30]].forEach(([x,y],i)=>{
+          const s=document.createElement('span');s.className='bg-float';s.textContent=t.bi[i%t.bi.length];s.style.left=x+'%';s.style.top=y+'%';s.style.animationDelay=(i*.45)+'s';s.style.fontSize=(1.7+(i%3)*.45)+'rem';c.appendChild(s);
+        });
+      }
+
+      function actualizar(msg){
+        const m=mAct(),t=m.t;aplicarIdentidad(m);
+        $('tema-cielo-izq').textContent=t.ci;$('tema-cielo-der').textContent=t.cd;$('tema-fondo-izq').textContent=t.ei;$('tema-fondo-der').textContent=t.ed;$('tema-suelo-deco').textContent=t.su;
+        $('barra-comida').style.width=comida+'%';$('barra-energia').style.width=energia+'%';$('barra-alegria').style.width=alegria+'%';
+        $('coin-display').textContent='🪙 '+monedas;$('mercado-saldo').textContent='🪙 '+monedas;
+        $('amigo-1').innerHTML=svgMascota(m.a[0]);$('amigo-2').innerHTML=svgMascota(m.a[1]);$('amigo-3').innerHTML=svgMascota(m.a[2]);
+        try{localStorage.setItem('cg7_c',comida);localStorage.setItem('cg7_e',energia);localStorage.setItem('cg7_a',alegria);localStorage.setItem('cg7_m',monedas);localStorage.setItem('cg7_p',idxMasc)}catch(e){}
+        let est='feliz',txt=`¡${m.n.toUpperCase()} FELIZ!`;
+        if(!comida||!energia||!alegria){est='urgente';txt='¡CUIDADOS URGENTES!';}
+        else if(energia<30){est='dormido';txt='TENGO SUEÑITO...';}
+        else if(comida<30){est='triste';txt='TENGO HAMBRE...';}
+        else if(alegria<30){est='triste';txt='QUIERO MIMOS...';}
+        $('mascota-avatar').innerHTML=svgMascota(m.id,est);$('estado-texto').textContent=msg||txt;
+      }
+
+      const animar=()=>{$('mascota-avatar').classList.add('rebotar');setTimeout(()=>$('mascota-avatar').classList.remove('rebotar'),240)};
+      const particulas=l=>{for(let i=0;i<6;i++)setTimeout(()=>{const p=document.createElement('span');p.className='particula-flotante lcd-sprite';p.textContent=l[Math.floor(Math.random()*l.length)];p.style.left=(22+Math.random()*54)+'%';p.style.top=(32+Math.random()*25)+'%';$('pantalla-mascota').appendChild(p);setTimeout(()=>p.remove(),1150)},i*95)};
+      const limpiarT=()=>{clearInterval(tTiempo);clearInterval(tLoop);clearInterval(tSpawn);clearTimeout(tAux)};
+      const ocultarVistas=()=>['vista-normal','vista-menu-juegos','vista-mercado','vista-mascotas','vista-minijuego'].forEach(v=>$(v).style.display='none');
+      const setBtns=(i,li,c,lc,d,ld)=>{$('btn-izq').textContent=i;$('lbl-izq').textContent=li;$('btn-centro').textContent=c;$('lbl-centro').textContent=lc;$('btn-der').textContent=d;$('lbl-der').textContent=ld};
+
+      function modoNormal(){limpiarT();modo='normal';ocultarVistas();$('vista-normal').style.display='flex';setBtns('🍎','Comer','🎮','Jugar','💤','Dormir');actualizar()}
+      function renderMenu(){const c=juegosCat[catJuego],j=c.j[idxMenu];$('menu-juegos-titulo').textContent=c.t;$('juego-menu-icono').textContent=j.i;$('juego-menu-nombre').textContent=j.n;$('juego-menu-sub').textContent=j.s;$('juego-menu-dots').textContent=c.j.map((_,i)=>i===idxMenu?'●':'○').join(' ')}
+      function abrirMenu(cat){tono(520);limpiarT();catJuego=cat;idxMenu=0;modo='menu';ocultarVistas();$('vista-menu-juegos').style.display='flex';renderMenu();setBtns('◀','Ant.','▶️','Jugar','▶','Sig.')}
+      function renderMerc(){const p=mercado[idxMerc];$('mercado-saldo').textContent='🪙 '+monedas;$('mercado-icono').textContent=p.i;$('mercado-nombre').textContent=`${p.n} (🪙 ${p.p})`;$('mercado-efecto').textContent=p.d;$('mercado-dots').textContent=mercado.map((_,i)=>i===idxMerc?'●':'○').join(' ')}
+      function abrirMerc(){tono(580);limpiarT();modo='mercado';ocultarVistas();$('vista-mercado').style.display='flex';renderMerc();setBtns('◀','Ant.','🛒','Comprar','▶','Sig.')}
+      function comprar(){const p=mercado[idxMerc];if(monedas<p.p){tono(200,.15);$('mercado-efecto').textContent='¡FALTAN MONEDAS!';setTimeout(renderMerc,900);return}tono(760,.12);monedas-=p.p;comida=lim(comida+p.c);energia=lim(energia+p.e);alegria=lim(alegria+p.a);modoNormal();animar();particulas([p.i,...mAct().t.p]);actualizar(`¡COMIÓ ${p.n.toUpperCase()}!`)}
+      function renderMasc(){const m=mascotas[idxSelMasc];aplicarIdentidad(m);$('mascota-menu-icono').innerHTML=svgMascota(m.id);$('mascota-menu-nombre').textContent=m.n;$('mascota-menu-sub').textContent=m.t.n;$('mascota-menu-dots').textContent=mascotas.map((_,i)=>i===idxSelMasc?'●':'○').join(' ')}
+      function abrirMasc(){tono(580);limpiarT();modo='mascotas';idxSelMasc=idxMasc;ocultarVistas();$('vista-mascotas').style.display='flex';renderMasc();setBtns('◀','Ant.','✅','Elegir','▶','Sig.')}
+      function elegirMasc(){tono(720,.12);idxMasc=idxSelMasc;modoNormal();animar();particulas(mAct().t.p);actualizar(mAct().s)}
+
+      function prepArena(){limpiarT();ocultarVistas();$('vista-minijuego').style.display='flex';['arena-lluvia','arena-banquete','arena-baile','arena-runner','arena-ritmo'].forEach(a=>$(a).style.display='none')}
+      function iniciarJuego(){
+        tono(660,.1);const id=juegosCat[catJuego].j[idxMenu].id;
+        if(id==='lluvia_comida')iniciarLluvia('comida');if(id==='super_banquete')iniciarBanquete();
+        if(id==='baile_kawaii')iniciarBaile();if(id==='salta_charcos')iniciarRunner();
+        if(id==='lluvia_estrellas')iniciarLluvia('estrellas');if(id==='nana_musical')iniciarRitmo();
+      }
+      function iniciarLluvia(tipo){
+        prepArena();modo='lluvia';tipoLluvia=tipo;pts=0;tiempo=18;jugX=50;objs=[];$('arena-lluvia').style.display='block';$('lluvia-objetos').innerHTML='';$('lluvia-jugador').style.left='50%';
+        $('lluvia-jugador').innerHTML=tipo==='estrellas'?'☁️':svgMascota(mAct().id);$('juego-puntos').textContent='PTS:0';$('juego-info').textContent='18s';setBtns('◀','Izq.','✖️','Salir','▶','Der.');
+        tTiempo=setInterval(()=>{tiempo--;$('juego-info').textContent=tiempo+'s';if(tiempo<=0)finJuego()},1000);
+        tSpawn=setInterval(()=>{const malo=Math.random()<.25,ico=tipo==='comida'?(malo?'💣':['🍓','🍎','🧁','🥕'][Math.floor(Math.random()*4)]):(malo?'⏰':['⭐','🌙','✨'][Math.floor(Math.random()*3)]);const el=document.createElement('span');el.className='objeto-cayendo lcd-sprite';el.textContent=ico;const x=14+Math.random()*72;el.style.left=x+'%';el.style.top='16px';$('lluvia-objetos').appendChild(el);objs.push({el,x,y:16,malo})},680);
+        tLoop=setInterval(()=>{for(let i=objs.length-1;i>=0;i--){const o=objs[i];o.y+=3.2;o.el.style.top=o.y+'px';if(o.y>=74&&o.y<=98&&Math.abs(o.x-jugX)<16){tono(o.malo?200:780,.08);pts=Math.max(0,pts+(o.malo?-2:2));$('juego-puntos').textContent='PTS:'+pts;o.el.remove();objs.splice(i,1)}else if(o.y>106){o.el.remove();objs.splice(i,1)}}},50);
+      }
+      const moverLluvia=dx=>{jugX=Math.max(14,Math.min(86,jugX+dx));$('lluvia-jugador').style.left=jugX+'%'};
+      const sigPlato=()=>{objBanq=Math.floor(Math.random()*3);$('banquete-plato').textContent=['🍔','🍕','🌮','🍣','🍩','🍓'][Math.floor(Math.random()*6)];$('banquete-tecla').textContent=['◀ IZQ','● CENTRO','DER ▶'][objBanq]};
+      function iniciarBanquete(){prepArena();modo='banquete';pts=0;tiempo=15;$('arena-banquete').style.display='block';$('juego-puntos').textContent='PTS:0';$('juego-info').textContent='15s';setBtns('◀','Izq.','●','Centro','▶','Der.');sigPlato();tTiempo=setInterval(()=>{tiempo--;$('juego-info').textContent=tiempo+'s';if(tiempo<=0)finJuego()},1000)}
+      function pulsarBanquete(b){if(b===objBanq){tono(760,.06);pts++;sigPlato()}else{tono(220,.1);pts=Math.max(0,pts-1)}$('juego-puntos').textContent='PTS:'+pts}
+      function iniciarBaile(){prepArena();modo='baile';pts=0;secBaile=[];$('arena-baile').style.display='block';$('baile-bailarin').innerHTML=svgMascota(mAct().id);$('juego-puntos').textContent='PTS:0';setBtns('◀','Paso 1','●','Paso 2','▶','Paso 3');rondaBaile()}
+      function rondaBaile(){faseBaile='show';pasoBaile=0;secBaile.push(Math.floor(Math.random()*3));$('juego-info').textContent='NVL:'+secBaile.length;$('baile-estado').textContent='¡MIRA LOS PASOS!';let i=0;tSpawn=setInterval(()=>{if(i<secBaile.length){const p=secBaile[i];tono(440+p*140,.12);$('baile-pasos').textContent=['◀','●','▶'][p];$('baile-bailarin').style.transform=p===0?'translateX(-12px)':p===2?'translateX(12px)':'translateY(-8px)';setTimeout(()=>{$('baile-bailarin').style.transform='none';$('baile-pasos').textContent='•'},340);i++}else{clearInterval(tSpawn);faseBaile='user';$('baile-pasos').textContent='? ? ?';$('baile-estado').textContent='¡TU TURNO!'}},560)}
+      function pulsarBaile(b){if(faseBaile!=='user')return;tono(440+b*140,.09);$('baile-bailarin').style.transform=b===0?'translateX(-10px)':b===2?'translateX(10px)':'translateY(-6px)';setTimeout(()=>$('baile-bailarin').style.transform='none',150);if(b===secBaile[pasoBaile]){pasoBaile++;$('baile-pasos').textContent=secBaile.slice(0,pasoBaile).map(p=>['◀','●','▶'][p]).join(' ');if(pasoBaile===secBaile.length){pts+=3;$('juego-puntos').textContent='PTS:'+pts;$('baile-estado').textContent='¡GENIAL! +3';faseBaile='show';tAux=setTimeout(rondaBaile,750)}}else{tono(200,.2);$('baile-estado').textContent='¡UPS! FIN';faseBaile='show';tAux=setTimeout(finJuego,850)}}
+      function iniciarRunner(){prepArena();modo='runner';pts=0;tiempo=18;runY=0;runVY=0;obsX=105;obsOk=false;$('arena-runner').style.display='block';$('runner-mascota').innerHTML=svgMascota(mAct().id);$('runner-obstaculo').textContent='💦';$('juego-puntos').textContent='PTS:0';$('juego-info').textContent='18s';setBtns('⬆️','Saltar','⬆️','Saltar','✖️','Salir');tTiempo=setInterval(()=>{tiempo--;$('juego-info').textContent=tiempo+'s';if(tiempo<=0)finJuego()},1000);tLoop=setInterval(()=>{runY+=runVY;runVY-=1.35;if(runY<=0){runY=0;runVY=0}$('runner-mascota').style.bottom=(11+runY)+'px';obsX-=3.6;if(obsX<-12){obsX=105;obsOk=false;$('runner-obstaculo').textContent=['💦','🪵','🌵'][Math.floor(Math.random()*3)]}$('runner-obstaculo').style.left=obsX+'%';if(!obsOk&&obsX<12){obsOk=true;tono(740,.06);pts+=2;$('juego-puntos').textContent='PTS:'+pts}if(obsX>12&&obsX<26&&runY<16){tono(200,.14);pts=Math.max(0,pts-1);$('juego-puntos').textContent='PTS:'+pts;obsX=105;obsOk=false}},45)}
+      const saltar=()=>{if(runY===0){tono(560,.08);runVY=10.5}};
+      function iniciarRitmo(){prepArena();modo='ritmo';pts=0;tiempo=18;notaX=102;notaVel=2.4;notaOk=false;$('arena-ritmo').style.display='block';$('juego-puntos').textContent='PTS:0';$('juego-info').textContent='18s';$('ritmo-msg').textContent='¡PULSA EN EL ARO!';setBtns('🎵','Tocar','🎵','Tocar','✖️','Salir');tTiempo=setInterval(()=>{tiempo--;$('juego-info').textContent=tiempo+'s';if(tiempo<=0)finJuego()},1000);tLoop=setInterval(()=>{notaX-=notaVel;if(notaX<-8){notaX=102;notaOk=false;notaVel=2.2+Math.random()*1.3;$('ritmo-nota').textContent=['🎵','🎶','⭐'][Math.floor(Math.random()*3)]}$('ritmo-nota').style.left=notaX+'%'},35)}
+      function golpearRitmo(){if(notaOk)return;if(Math.abs(notaX-22)<=11){tono(820,.1,'triangle');pts+=2;notaOk=true;notaX=-10;$('ritmo-msg').textContent='¡DULCE MELODÍA! +2'}else{tono(240,.1);pts=Math.max(0,pts-1);$('ritmo-msg').textContent='¡A DESTIEMPO!'}$('juego-puntos').textContent='PTS:'+pts}
+      function finJuego(){tono(680,.15);const b=Math.min(45,12+pts*2);monedas+=pts;let msg='';if(catJuego==='comer'){comida=lim(comida+b);msg=`+${b}% COMIDA | +${pts}🪙`;}else if(catJuego==='dormir'){energia=lim(energia+b);msg=`+${b}% ENERGÍA | +${pts}🪙`;}else{alegria=lim(alegria+b);energia=lim(energia-6);msg=`+${b}% ALEGRÍA | +${pts}🪙`;}modoNormal();animar();particulas([...mAct().t.p,'🪙']);actualizar(msg)}
+
+      $('arrow-mascota-izq').onclick=()=>{tono(460);idxSelMasc=(idxSelMasc-1+mascotas.length)%mascotas.length;renderMasc()};
+      $('arrow-mascota-der').onclick=()=>{tono(460);idxSelMasc=(idxSelMasc+1)%mascotas.length;renderMasc()};
+      $('arrow-mercado-izq').onclick=()=>{tono(460);idxMerc=(idxMerc-1+mercado.length)%mercado.length;renderMerc()};
+      $('arrow-mercado-der').onclick=()=>{tono(460);idxMerc=(idxMerc+1)%mercado.length;renderMerc()};
+      $('arrow-juego-izq').onclick=()=>{tono(460);const l=juegosCat[catJuego].j;idxMenu=(idxMenu-1+l.length)%l.length;renderMenu()};
+      $('arrow-juego-der').onclick=()=>{tono(460);const l=juegosCat[catJuego].j;idxMenu=(idxMenu+1)%l.length;renderMenu()};
+      $('btn-salir-juego').onclick=e=>{e.stopPropagation();finJuego()};
+      $('btn-top-sonido').onclick=e=>{sonido=!sonido;e.currentTarget.textContent=sonido?'🔊':'🔇';if(sonido)tono(600)};
+      $('btn-top-mascotas').onclick=()=>modo==='mascotas'?modoNormal():abrirMasc();
+      $('btn-top-mercado').onclick=()=>modo==='mercado'?modoNormal():abrirMerc();
+      $('volver-desde-juegos').onclick=$('volver-desde-mercado').onclick=$('volver-desde-mascotas').onclick=modoNormal;
+      $('card-juego').onclick=iniciarJuego;$('card-mercado').onclick=comprar;$('card-mascota').onclick=elegirMasc;
+      $('arena-lluvia').onclick=e=>{const r=$('arena-lluvia').getBoundingClientRect();jugX=Math.max(14,Math.min(86,((e.clientX-r.left)/r.width)*100));$('lluvia-jugador').style.left=jugX+'%'};
+      $('arena-runner').onclick=saltar;$('arena-ritmo').onclick=golpearRitmo;
+      $('mascota-avatar').onclick=()=>{if(modo!=='normal')return;tono(640,.08);alegria=lim(alegria+5);animar();particulas(mAct().t.p);actualizar(mAct().s)};
+      $('btn-reset').onclick=()=>{tono(500,.15);comida=energia=alegria=100;monedas=20;modoNormal();animar();particulas([...mAct().t.p,'🪙']);actualizar('¡REINICIADO AL 100%!')};
+      $('btn-izq').onclick=()=>{if(modo==='menu')return $('arrow-juego-izq').onclick();if(modo==='mercado')return $('arrow-mercado-izq').onclick();if(modo==='mascotas')return $('arrow-mascota-izq').onclick();if(modo==='lluvia')return moverLluvia(-16);if(modo==='banquete')return pulsarBanquete(0);if(modo==='baile')return pulsarBaile(0);if(modo==='runner')return saltar();if(modo==='ritmo')return golpearRitmo();abrirMenu('comer')};
+      $('btn-centro').onclick=()=>{if(modo==='menu')return iniciarJuego();if(modo==='mercado')return comprar();if(modo==='mascotas')return elegirMasc();if(modo==='lluvia')return finJuego();if(modo==='banquete')return pulsarBanquete(1);if(modo==='baile')return pulsarBaile(1);if(modo==='runner')return saltar();if(modo==='ritmo')return golpearRitmo();abrirMenu('jugar')};
+      $('btn-der').onclick=()=>{if(modo==='menu')return $('arrow-juego-der').onclick();if(modo==='mercado')return $('arrow-mercado-der').onclick();if(modo==='mascotas')return $('arrow-mascota-der').onclick();if(modo==='lluvia')return moverLluvia(16);if(modo==='banquete')return pulsarBanquete(2);if(modo==='baile')return pulsarBaile(2);if(modo==='runner'||modo==='ritmo')return finJuego();abrirMenu('dormir')};
+      window.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('btn-izq').click()}if(e.key==='ArrowDown'||e.key===' '||e.key==='ArrowUp'){e.preventDefault();$('btn-centro').click()}if(e.key==='ArrowRight'){e.preventDefault();$('btn-der').click()}if(e.key==='Escape'&&modo!=='normal'){e.preventDefault();['lluvia','banquete','baile','runner','ritmo'].includes(modo)?finJuego():modoNormal()}};
+      setInterval(()=>{if(modo==='normal'){comida=lim(comida-1);energia=lim(energia-1);alegria=lim(alegria-1);actualizar()}},15000);
+      actualizar();
+    })();
+  </script>
+</body>
+</html>
